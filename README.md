@@ -4,28 +4,37 @@
   </a>
 </p>
 
-<p align="center">
-  <strong>Phong Phan</strong> &nbsp;—&nbsp; Frontend Engineer
-</p>
-
-<p align="center">
-  <a href="https://byphongphan.com">byphongphan.com</a> &nbsp;·&nbsp;
-  <a href="https://x.com/PhongPhanq089">X (Twitter)</a> &nbsp;·&nbsp;
-  <a href="https://linkedin.com/in/phong-phan-719464201">LinkedIn</a>
-</p>
+<div align="center">
+  <table align="center">
+    <tr>
+      <td width="280" align="center" valign="middle">
+        <strong>Phong Phan</strong><br />
+        <sub>Frontend Engineer</sub>
+      </td>
+      <td width="280" align="center" valign="middle">
+        <strong>Based in</strong><br />
+        <sub>Vietnam (UTC+7)</sub>
+      </td>
+      <td width="280" align="center" valign="middle">
+        <strong>Connect</strong><br />
+        <sub><a href="https://byphongphan.com">Website</a>&nbsp;·&nbsp;<a href="https://x.com/PhongPhanq089">X</a>&nbsp;·&nbsp;<a href="https://linkedin.com/in/phong-phan-719464201">LinkedIn</a></sub>
+      </td>
+    </tr>
+  </table>
+</div>
 
 <br />
 
 ```ts
 const phong = {
   role: "Frontend Engineer",
-  location: "Vietnam (UTC+7)",
+  building: ["byphongphan.com v0.2", "Product UI Skill", "Local-First Canvas"],
   focus: [
     "High-performance React & TypeScript architectures",
-    "Interactive UI engineering & micro-interactions",
+    "Tactile micro-interactions & motion-driven UI",
     "Local-first apps & reusable component registries",
   ],
-  currently: "Shipping byphongphan.com v0.2 & Product UI Skill",
+  status: "Open to select collaborations",
 } as const;
 ```
 
@@ -36,41 +45,48 @@ const phong = {
 <table width="100%">
   <tr>
     <td width="50%" valign="top">
-      <a href="https://byphongphan.com"><strong>byphongphan.com ↗</strong></a><br />
-      <sub>Open-source developer portfolio & shadcn-compatible UI component registry.</sub>
-      <br /><br />
+      <a href="https://byphongphan.com"><strong>byphongphan.com ↗</strong></a> &nbsp;<sub><code>● Live</code></sub><br /><br />
+      Open-source developer portfolio & shadcn-compatible UI component registry engineered for speed and type safety.<br /><br />
       <code>TanStack Start</code> <code>React 19</code> <code>Base UI</code> <code>Tailwind</code>
     </td>
     <td width="50%" valign="top">
-      <strong>Product UI Skill</strong> <sub>(WIP)</sub><br />
-      <sub>Open-source AI agent skill & Playwright audit toolkit for production UI hardening.</sub>
-      <br /><br />
+      <strong>Product UI Skill</strong> &nbsp;<sub><code>◐ Building</code></sub><br /><br />
+      Open-source AI agent skill & Playwright audit toolkit for hardening production interfaces across states and viewports.<br /><br />
       <code>TypeScript</code> <code>Playwright</code> <code>UI Hardening</code>
     </td>
   </tr>
   <tr>
     <td colspan="2" valign="top">
-      <strong>Local-First Canvas</strong> <sub>(Private)</sub><br />
-      <sub>Node-based note-taking and spatial workspace engineered for instant interaction and offline speed.</sub>
-      <br /><br />
-      <code>TanStack Start</code> <code>Cloudflare D1 / R2</code> <code>Drizzle ORM</code>
+      <strong>Local-First Canvas</strong> &nbsp;<sub><code>○ Private</code></sub><br /><br />
+      Node-based note-taking and spatial workspace built for instant interaction, zero-latency editing, and offline-first sync on the edge.<br /><br />
+      <code>TanStack Start</code> <code>Cloudflare D1 / R2</code> <code>Drizzle ORM</code> <code>TypeScript</code>
     </td>
   </tr>
 </table>
 
 <br />
 
-### GitHub Analytics
+### Engineering Focus
+
+<table width="100%">
+  <tr>
+    <td width="33%" valign="top">
+      <strong>Interface Craft</strong><br />
+      <sub>High-contrast layouts, responsive state matrices, and micro-interactions that feel instant.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <strong>Type-Safe Systems</strong><br />
+      <sub>End-to-end TypeScript from routing and data schemas to reusable UI primitives.</sub>
+    </td>
+    <td width="34%" valign="top">
+      <strong>Edge & Local-First</strong><br />
+      <sub>Fast client-side state paired with lightweight edge infrastructure for minimal latency.</sub>
+    </td>
+  </tr>
+</table>
+
+<br />
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=phongphanq089&show_icons=true&theme=transparent&hide_border=true&title_color=a78bfa&text_color=c9d1d9&icon_color=a78bfa&count_private=true" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=phongphanq089&show_icons=true&theme=transparent&hide_border=true&title_color=18181b&text_color=52525b&icon_color=18181b&count_private=true" />
-    <img alt="GitHub Stats" height="150" src="https://github-readme-stats.vercel.app/api?username=phongphanq089&show_icons=true&theme=transparent&hide_border=true&title_color=18181b&text_color=52525b&icon_color=18181b&count_private=true" />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=phongphanq089&layout=compact&theme=transparent&hide_border=true&title_color=a78bfa&text_color=c9d1d9" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=phongphanq089&layout=compact&theme=transparent&hide_border=true&title_color=18181b&text_color=52525b" />
-    <img alt="Top Languages" height="150" src="https://github-readme-stats.vercel.app/api/top-langs/?username=phongphanq089&layout=compact&theme=transparent&hide_border=true&title_color=18181b&text_color=52525b" />
-  </picture>
+  <sub>Open to ambitious frontend teams & select freelance collaborations — reach out via <a href="https://x.com/PhongPhanq089">X</a> or <a href="https://linkedin.com/in/phong-phan-719464201">LinkedIn</a>.</sub>
 </p>
