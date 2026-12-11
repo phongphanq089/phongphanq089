@@ -1,26 +1,18 @@
-<div align="center">
-  <a href="[https://byphongphan.com](https://byphongphan.com)">
-    <img src="[https://byphongphan.com/brand-image.png](https://byphongphan.com/brand-image.png)" alt="Phong Phan" width="100%" />
+<p align="center">
+  <a href="https://byphongphan.com">
+    <img src="https://byphongphan.com/brand-image.png" alt="Phong Phan" width="100%" />
   </a>
-</div>
+</p>
 
-<br />
+<p align="center">
+  <strong>Phong Phan</strong> &nbsp;—&nbsp; Frontend Engineer
+</p>
 
-<div align="center">
-  <a href="[https://byphongphan.com](https://byphongphan.com)">
-    <img src="[https://img.shields.io/badge/WEBSITE-byphongphan.com-6366F1?style=flat-square&labelColor=161B22](https://img.shields.io/badge/WEBSITE-byphongphan.com-6366F1?style=flat-square&labelColor=161B22)" alt="Website" />
-  </a>
-  &nbsp;
-  <a href="[https://x.com/PhongPhanq089](https://x.com/PhongPhanq089)">
-    <img src="[https://img.shields.io/badge/X-@PhongPhanq089-161B22?style=flat-square&logo=x&logoColor=white](https://img.shields.io/badge/X-@PhongPhanq089-161B22?style=flat-square&logo=x&logoColor=white)" alt="X" />
-  </a>
-  &nbsp;
-  <a href="[https://linkedin.com/in/phong-phan-719464201](https://linkedin.com/in/phong-phan-719464201)">
-    <img src="[https://img.shields.io/badge/LINKEDIN-Phong_Phan-161B22?style=flat-square&logo=linkedin&logoColor=white](https://img.shields.io/badge/LINKEDIN-Phong_Phan-161B22?style=flat-square&logo=linkedin&logoColor=white)" alt="LinkedIn" />
-  </a>
-  &nbsp;
-  <img src="[https://img.shields.io/badge/STATUS-Open_to_Collaborate-161B22?style=flat-square&logo=statuspage&logoColor=22C55E](https://img.shields.io/badge/STATUS-Open_to_Collaborate-161B22?style=flat-square&logo=statuspage&logoColor=22C55E)" alt="Status" />
-</div>
+<p align="center">
+  <a href="https://byphongphan.com">byphongphan.com</a> &nbsp;·&nbsp;
+  <a href="https://x.com/PhongPhanq089">X (Twitter)</a> &nbsp;·&nbsp;
+  <a href="https://linkedin.com/in/phong-phan-719464201">LinkedIn</a>
+</p>
 
 <br />
 
@@ -39,11 +31,46 @@ const phong = {
 
 <br />
 
-### 📊 GitHub Analytics
+### Selected Work
 
-<div align="center">
-  <img height="165" src="[https://github-readme-stats.vercel.app/api?username=phongphanq089&show_icons=true&hide_border=true&bg_color=0d1117&title_color=a78bfa&icon_color=a78bfa&text_color=c9d1d9&count_private=true](https://github-readme-stats.vercel.app/api?username=phongphanq089&show_icons=true&hide_border=true&bg_color=0d1117&title_color=a78bfa&icon_color=a78bfa&text_color=c9d1d9&count_private=true)" alt="GitHub Stats" />
-  <img height="165" src="[https://streak-stats.demolab.com/?user=phongphanq089&hide_border=true&background=0d1117&ring=a78bfa&fire=a78bfa&currStreakLabel=a78bfa&sideLabels=c9d1d9&currStreakNum=ffffff&sideNums=ffffff&dates=8b949e](https://streak-stats.demolab.com/?user=phongphanq089&hide_border=true&background=0d1117&ring=a78bfa&fire=a78bfa&currStreakLabel=a78bfa&sideLabels=c9d1d9&currStreakNum=ffffff&sideNums=ffffff&dates=8b949e)" alt="GitHub Streak" />
-  <br /><br />
-  <img width="100%" src="[https://github-readme-activity-graph.vercel.app/graph?username=phongphanq089&bg_color=0d1117&color=c9d1d9&line=8b5cf6&point=ffffff&area=true&area_color=8b5cf6&hide_border=true](https://github-readme-activity-graph.vercel.app/graph?username=phongphanq089&bg_color=0d1117&color=c9d1d9&line=8b5cf6&point=ffffff&area=true&area_color=8b5cf6&hide_border=true)" alt="Activity Graph" />
-</div>
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://byphongphan.com"><strong>byphongphan.com ↗</strong></a><br />
+      <sub>Open-source developer portfolio & shadcn-compatible UI component registry.</sub>
+      <br /><br />
+      <code>TanStack Start</code> <code>React 19</code> <code>Base UI</code> <code>Tailwind</code>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Product UI Skill</strong> <sub>(WIP)</sub><br />
+      <sub>Open-source AI agent skill & Playwright audit toolkit for production UI hardening.</sub>
+      <br /><br />
+      <code>TypeScript</code> <code>Playwright</code> <code>UI Hardening</code>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <strong>Local-First Canvas</strong> <sub>(Private)</sub><br />
+      <sub>Node-based note-taking and spatial workspace engineered for instant interaction and offline speed.</sub>
+      <br /><br />
+      <code>TanStack Start</code> <code>Cloudflare D1 / R2</code> <code>Drizzle ORM</code>
+    </td>
+  </tr>
+</table>
+
+<br />
+
+### GitHub Analytics
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=phongphanq089&show_icons=true&theme=transparent&hide_border=true&title_color=a78bfa&text_color=c9d1d9&icon_color=a78bfa&count_private=true" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=phongphanq089&show_icons=true&theme=transparent&hide_border=true&title_color=18181b&text_color=52525b&icon_color=18181b&count_private=true" />
+    <img alt="GitHub Stats" height="150" src="https://github-readme-stats.vercel.app/api?username=phongphanq089&show_icons=true&theme=transparent&hide_border=true&title_color=18181b&text_color=52525b&icon_color=18181b&count_private=true" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=phongphanq089&layout=compact&theme=transparent&hide_border=true&title_color=a78bfa&text_color=c9d1d9" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=phongphanq089&layout=compact&theme=transparent&hide_border=true&title_color=18181b&text_color=52525b" />
+    <img alt="Top Languages" height="150" src="https://github-readme-stats.vercel.app/api/top-langs/?username=phongphanq089&layout=compact&theme=transparent&hide_border=true&title_color=18181b&text_color=52525b" />
+  </picture>
+</p>
