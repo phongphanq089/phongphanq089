@@ -540,61 +540,31 @@ async function renderHeader(config, theme, mode, portrait) {
     }
   }
 
-  // Right: 5x7 pixel font name on a contribution-graph grid of squares
-  const name = String(config.shortName || 'PHONG').toUpperCase().slice(0, 8);
-  const cols = name.length * 6 - 1;
-  const padCols = 2;
-  const totalCols = cols + padCols * 2;
-  const totalRows = 11; // 2 top pad + 7 glyph + 2 bottom pad
-  const maxGridW = 790;
-  const nStep = Math.min(22, Math.floor(maxGridW / totalCols));
-  const nCell = nStep - 3;
-  const nx0 = 438;
-  const ny0 = 76;
+  // Right: Architectural PP brand monogram showcase on precision engineering grid
+  const panelX = 438;
+  const panelY = 72;
+  const panelW = 796;
+  const panelH = 224;
+  const gridStep = 18;
+  const gridLineColor = isDark ? '#1B2842' : '#DDE6F5';
+  const tickColor = isDark ? '#3D68C4' : '#7AA0F0';
+  const logoFill = isDark ? '#F4F7FC' : '#0B132B';
+  const logoAccentFill = isDark ? '#4D82FF' : '#0040FF';
 
-  // Build bitmap of lit pixels
-  const lit = new Set();
-  let colCursor = padCols;
-  for (const ch of name) {
-    const glyph = PIXEL_FONT_5X7[ch] || PIXEL_FONT_5X7[' '];
-    for (let r = 0; r < 7; r++) {
-      for (let c = 0; c < glyph[r].length; c++) {
-        if (glyph[r][c] === '1') {
-          lit.add(`${colCursor + c},${r + 2}`);
-        }
-      }
-    }
-    colCursor += glyph[0].length + 1;
-  }
+  // Exact vector proportions from Phong Phan's geometric PP mark (viewBox 1000 x 500)
+  // Using evenodd fill rule for crisp sharp-left / pill-right inner counters
+  const outerPPath =
+    'M 0 0 H 890 A 110 110 0 0 1 1000 110 V 114 A 110 110 0 0 1 890 224 H 224 V 500 H 0 Z ' +
+    'M 262 74 H 834 A 28 28 0 0 1 862 102 A 28 28 0 0 1 834 130 H 262 Z';
+  const innerPPath =
+    'M 244 244 H 890 A 106 106 0 0 1 996 350 A 106 106 0 0 1 890 456 H 558 V 500 H 244 Z ' +
+    'M 558 323 H 856 A 27 27 0 0 1 883 350 A 27 27 0 0 1 856 377 H 558 Z';
 
-  const rng = mulberry32(9876543);
-  const nameSquares = [];
-  for (let r = 0; r < totalRows; r++) {
-    for (let c = 0; c < totalCols; c++) {
-      const x = nx0 + c * nStep;
-      const y = ny0 + r * nStep;
-      const isLit = lit.has(`${c},${r}`);
-      const noiseLvl = rng() < 0.35 ? 0 : rng() < 0.65 ? 1 : rng() < 0.88 ? 2 : 3;
-      const delay = (c / totalCols) * 1.15;
-
-      // Background noise square (always visible softly, dims slightly on loop settle)
-      nameSquares.push(
-        `<rect class="bg-sq" x="${x}" y="${y}" width="${nCell}" height="${nCell}" rx="3.5" fill="${theme.squares[noiseLvl]}"/>`
-      );
-      if (isLit) {
-        const litFill = isDark ? theme.squares[4] : theme.squares[3];
-        nameSquares.push(
-          `<rect class="n-lit" style="animation-delay:${delay.toFixed(2)}s" x="${x}" y="${y}" width="${nCell}" height="${nCell}" rx="3.5" fill="${litFill}"/>`
-        );
-      }
-    }
-  }
-
-  const gridW = totalCols * nStep;
-  const gridH = totalRows * nStep;
-
+  const statusText = config.status || 'Open to select collaborations';
+  const statusPillW = Math.max(180, statusText.length * 7.4 + 34);
   const badge = `@${config.username}  ·  ${config.location}`;
-  const textForFont = `${config.fullName} ${config.role} ${config.location} ${config.status} ${badge} @·0123456789`;
+  const siteUrl = (config.links?.[0]?.handle || 'byphongphan.com').replace(/^https?:\/\//, '');
+  const textForFont = `${config.fullName} ${config.role} ${config.location} ${statusText} ${badge} ${siteUrl} PP @·0123456789`;
 
   const css = `
     .p-sq {
@@ -607,24 +577,42 @@ async function renderHeader(config, theme, mode, portrait) {
       10%, 84% { opacity: 1; transform: scale(1); }
       94%, 100% { opacity: 0.15; transform: scale(0.35); }
     }
-    .n-lit {
+    .pp-outer {
       transform-box: fill-box;
-      transform-origin: center;
-      animation: nPop ${LOOP_SECONDS}s cubic-bezier(0.22,1,0.36,1) infinite both;
+      transform-origin: left center;
+      animation: ppSlideOuter ${LOOP_SECONDS}s cubic-bezier(0.22,1,0.36,1) infinite both;
     }
-    @keyframes nPop {
-      0%, 4% { opacity: 0; transform: scale(0.5); }
-      14%, 84% { opacity: 1; transform: scale(1); }
-      94%, 100% { opacity: 0; transform: scale(0.5); }
+    @keyframes ppSlideOuter {
+      0%, 2% { opacity: 0; transform: translateX(-16px) scale(0.97); }
+      12%, 86% { opacity: 1; transform: translateX(0) scale(1); }
+      96%, 100% { opacity: 0; transform: translateX(-16px) scale(0.97); }
+    }
+    .pp-inner {
+      transform-box: fill-box;
+      transform-origin: right center;
+      animation: ppSlideInner ${LOOP_SECONDS}s cubic-bezier(0.22,1,0.36,1) infinite both;
+      animation-delay: 0.14s;
+    }
+    @keyframes ppSlideInner {
+      0%, 2% { opacity: 0; transform: translateX(16px) scale(0.97); }
+      14%, 86% { opacity: 1; transform: translateX(0) scale(1); }
+      96%, 100% { opacity: 0; transform: translateX(16px) scale(0.97); }
     }
     .sweep {
       animation: sweepMove ${LOOP_SECONDS}s ease-in-out infinite;
     }
     @keyframes sweepMove {
-      0%, 16% { transform: translateX(-220px); opacity: 0; }
-      24% { opacity: 0.55; }
-      44% { transform: translateX(${gridW + 220}px); opacity: 0; }
-      100% { transform: translateX(${gridW + 220}px); opacity: 0; }
+      0%, 18% { transform: translateX(-260px); opacity: 0; }
+      28% { opacity: 0.55; }
+      48% { transform: translateX(${panelW + 260}px); opacity: 0; }
+      100% { transform: translateX(${panelW + 260}px); opacity: 0; }
+    }
+    .pulse-dot {
+      animation: dotPulse 2.4s ease-in-out infinite alternate;
+    }
+    @keyframes dotPulse {
+      0% { opacity: 0.55; }
+      100% { opacity: 1; }
     }
     .meta-fade {
       animation: mFade ${LOOP_SECONDS}s ease infinite both;
@@ -632,48 +620,79 @@ async function renderHeader(config, theme, mode, portrait) {
     @keyframes mFade {
       0%, 6% { opacity: 0; transform: translateY(6px); }
       18%, 84% { opacity: 1; transform: translateY(0); }
-      94%, 100% { opacity: 0; transform: translateY(6px); }
+      96%, 100% { opacity: 0; transform: translateY(6px); }
     }
   `;
 
   const body = `
     <defs>
-      <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="${theme.card}" stop-opacity="0"/>
-        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="${isDark ? '0.45' : '0.65'}"/>
+      <pattern id="engGrid-${mode}" width="${gridStep}" height="${gridStep}" patternUnits="userSpaceOnUse">
+        <path d="M ${gridStep} 0 L 0 0 0 ${gridStep}" fill="none" stroke="${gridLineColor}" stroke-width="0.9"/>
+      </pattern>
+      <radialGradient id="heroGlow-${mode}" cx="50%" cy="50%" r="60%">
+        <stop offset="0%" stop-color="${theme.accent}" stop-opacity="${isDark ? '0.18' : '0.10'}"/>
         <stop offset="100%" stop-color="${theme.card}" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="sweepGrad-${mode}" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="${isDark ? '0.26' : '0.52'}"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
       </linearGradient>
-      <clipPath id="nameClip">
-        <rect x="${nx0}" y="${ny0}" width="${gridW}" height="${gridH}" rx="6"/>
+      <linearGradient id="ppInnerGrad-${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="${logoAccentFill}"/>
+        <stop offset="100%" stop-color="${isDark ? '#1D5CFF' : '#002BB8'}"/>
+      </linearGradient>
+      <clipPath id="panelClip-${mode}">
+        <rect x="${panelX}" y="${panelY}" width="${panelW}" height="${panelH}" rx="12"/>
       </clipPath>
     </defs>
 
-    <!-- Subtle divider between portrait and name panel -->
-    <line x1="406" y1="42" x2="406" y2="${H - 42}" stroke="${theme.border}" stroke-width="1" stroke-dasharray="4 6"/>
+    <!-- Subtle divider between portrait and hero brand panel -->
+    <line x1="406" y1="40" x2="406" y2="${H - 40}" stroke="${theme.border}" stroke-width="1" stroke-dasharray="4 6"/>
 
-    <!-- Top handle pill -->
+    <!-- Top handle & status pill -->
     <g class="meta-fade">
-      <rect x="438" y="36" width="8" height="8" rx="2" fill="${theme.accent}"/>
-      <text x="454" y="44" font-size="13" font-weight="700" fill="${theme.muted}">${esc(badge)}</text>
+      <rect x="${panelX}" y="36" width="8" height="8" rx="2" fill="${theme.accent}"/>
+      <text x="${panelX + 16}" y="44" font-size="13" font-weight="700" fill="${theme.muted}">${esc(badge)}</text>
+      <rect x="${panelX + panelW - statusPillW}" y="27" width="${statusPillW}" height="26" rx="13" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
+      <circle class="pulse-dot" cx="${panelX + panelW - statusPillW + 14}" cy="40" r="4" fill="${isDark ? '#38D996' : '#10B981'}"/>
+      <text x="${panelX + panelW - statusPillW + 25}" y="44" font-size="11.5" font-weight="700" fill="${theme.text}">${esc(statusText)}</text>
     </g>
 
     <!-- Left 40x40 Portrait -->
     <g>${portraitRects.join('')}</g>
 
-    <!-- Right 5x7 Pixel Name Grid -->
-    <g clip-path="url(#nameClip)">
-      ${nameSquares.join('')}
-      <rect class="sweep" x="${nx0}" y="${ny0}" width="180" height="${gridH}" fill="url(#sweepGrad)"/>
-    </g>
+    <!-- Right Architectural PP Monogram Panel -->
+    <g clip-path="url(#panelClip-${mode})">
+      <rect x="${panelX}" y="${panelY}" width="${panelW}" height="${panelH}" rx="12" fill="${isDark ? '#070B13' : '#EEF3FC'}"/>
+      <rect x="${panelX}" y="${panelY}" width="${panelW}" height="${panelH}" fill="url(#engGrid-${mode})"/>
+      <ellipse cx="${panelX + panelW / 2}" cy="${panelY + panelH / 2}" rx="340" ry="110" fill="url(#heroGlow-${mode})"/>
 
-    <!-- Role & Status underneath -->
-    <g class="meta-fade">
-      <text x="438" y="328" font-size="22" font-weight="700" fill="${theme.text}">${esc(config.fullName)}</text>
-      <text x="438" y="358" font-size="15" font-weight="400" fill="${theme.muted}">${esc(config.role)}</text>
-      <g transform="translate(438, 374)">
-        <rect x="0" y="0" width="10" height="10" rx="2.5" fill="${theme.accent}"/>
-        <text x="18" y="10" font-size="13" font-weight="400" fill="${theme.accent}">${esc(config.status)}</text>
+      <!-- Corner registration crosshairs -->
+      <g stroke="${tickColor}" stroke-width="1.2" opacity="0.6">
+        <path d="M ${panelX + 14} ${panelY + 22} h 12 M ${panelX + 20} ${panelY + 16} v 12"/>
+        <path d="M ${panelX + panelW - 26} ${panelY + 22} h 12 M ${panelX + panelW - 20} ${panelY + 16} v 12"/>
+        <path d="M ${panelX + 14} ${panelY + panelH - 22} h 12 M ${panelX + 20} ${panelY + panelH - 28} v 12"/>
+        <path d="M ${panelX + panelW - 26} ${panelY + panelH - 22} h 12 M ${panelX + panelW - 20} ${panelY + panelH - 28} v 12"/>
       </g>
+
+      <!-- Centered razor-sharp geometric PP mark -->
+      <g transform="translate(${panelX + 216}, ${panelY + 21}) scale(0.364)">
+        <path class="pp-outer" d="${outerPPath}" fill="${logoFill}" fill-rule="evenodd"/>
+        <path class="pp-inner" d="${innerPPath}" fill="url(#ppInnerGrad-${mode})" fill-rule="evenodd"/>
+      </g>
+
+      <!-- Diagonal specular sheen sweep -->
+      <rect class="sweep" x="${panelX}" y="${panelY - 20}" width="180" height="${panelH + 40}" transform="skewX(-18)" fill="url(#sweepGrad-${mode})"/>
+    </g>
+    <rect x="${panelX}" y="${panelY}" width="${panelW}" height="${panelH}" rx="12" fill="none" stroke="${theme.border}" stroke-width="1.2"/>
+
+    <!-- Name, Role & Website underneath -->
+    <g class="meta-fade">
+      <text x="${panelX}" y="338" font-size="28" font-weight="700" letter-spacing="-0.4" fill="${theme.text}">${esc(config.fullName)}</text>
+      <text x="${panelX + panelW}" y="336" text-anchor="end" font-size="13" font-weight="700" fill="${theme.accent}">${esc(siteUrl)}</text>
+      <line x1="${panelX}" y1="354" x2="${panelX + panelW}" y2="354" stroke="${theme.border}" stroke-width="1"/>
+      <text x="${panelX}" y="378" font-size="15" font-weight="400" fill="${theme.muted}">${esc(config.role)}</text>
     </g>
   `;
 
