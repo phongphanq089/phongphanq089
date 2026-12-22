@@ -1,5 +1,13 @@
 <p align="center">
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/banner-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/banner-light.svg" />
+  <img alt="Before you can be great, you must first be good. Before being good, you must accept being bad. And before being bad, you must allow yourself to start. — Phong Phan" src="./profile/cards/banner-light.svg" width="100%" />
+</picture>
+</p>
+
+<p align="center">
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.svg" />
   <img alt="Phong Phan — Frontend Engineer — React, TypeScript &amp; motion-driven UI" src="./profile/cards/header-light.svg" width="100%" />

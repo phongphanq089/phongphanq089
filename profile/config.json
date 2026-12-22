@@ -5,6 +5,15 @@
   "role": "Frontend Engineer — React, TypeScript & motion-driven UI",
   "location": "Vietnam (UTC+7)",
   "status": "Open to select collaborations",
+  "quote": {
+    "lines": [
+      "Before you can be great, you must first be good.",
+      "Before being good, you must accept being bad.",
+      "And before being bad, you must allow yourself to start."
+    ],
+    "author": "Phong Phan",
+    "signature": "profile/assets/signature.png"
+  },
   "avatar": {
     "path": "avatar.jpg",
     "mode": "photo",

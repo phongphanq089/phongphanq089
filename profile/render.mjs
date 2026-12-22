@@ -7,6 +7,7 @@ import {
   getIconSvgMarkup,
   PIXEL_FONT_5X7,
   buildPortraitMatrix,
+  loadSignatureDataUri,
 } from './lib/assets.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -217,6 +218,272 @@ async function wrapSvg({ width, height, theme, title, textForFont, css, body }) 
   <rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="14" fill="${theme.card}" stroke="${theme.border}" stroke-width="1.5"/>
   ${body}
 </svg>`;
+}
+
+// ---------------------------------------------------------------------------
+// Card 0: Quote & Lotus Banner (1280 x 300)
+// ---------------------------------------------------------------------------
+
+async function renderBanner(config, theme, mode) {
+  const W = 1280;
+  const H = 300;
+  const isDark = mode === 'dark';
+  const lines = config.quote?.lines || [
+    'Before you can be great, you must first be good.',
+    'Before being good, you must accept being bad.',
+    'And before being bad, you must allow yourself to start.',
+  ];
+  const author = config.quote?.author || config.fullName || 'Phong Phan';
+  const textForFont = `“ ${lines.join(' ')} ${author}`;
+
+  // Palette tuned specifically for the botanical lotus scene in dark & light themes
+  const padDark = isDark ? '#1D3E2D' : '#3C6E52';
+  const padMid = isDark ? '#2D5A40' : '#4E8666';
+  const padLight = isDark ? '#447A5A' : '#6DA383';
+  const padVein = isDark ? '#6EA380' : '#2D543D';
+  const stemColor = isDark ? '#3E7352' : '#4A7C5E';
+  const glowCenter = isDark ? '#E88AA8' : '#F2A3BE';
+  const leafShadow = isDark ? '#06090F' : '#CBD7EA';
+  const blueTop = isDark ? '#7EA6FF' : '#4A7DF7';
+  const blueBot = isDark ? '#2E4E9E' : '#1E46B8';
+  const whiteTop = isDark ? '#F5F7FA' : '#FFFFFF';
+  const whiteBot = isDark ? '#AEB8C7' : '#CBD5E1';
+  const firefly = isDark ? '#FFD87A' : '#D99B26';
+  const sigColor = isDark ? '#F4F7FC' : '#0B132B';
+  const quoteMarkColor = isDark ? theme.accent : theme.accent;
+  const sigAsset = await loadSignatureDataUri(config.quote?.signature, ROOT, sigColor);
+  const sigW = sigAsset ? Math.round((sigAsset.width / sigAsset.height) * 54) : 222;
+  const sigH = 54;
+
+  const quoteEls = lines
+    .map(
+      (ln, i) =>
+        `<text class="q-line" style="animation-delay:${(0.12 + i * 0.16).toFixed(2)}s" x="96" y="${96 + i * 36}" font-size="19" font-style="italic" font-weight="400" letter-spacing="0.15" fill="${theme.text}">${esc(ln)}</text>`
+    )
+    .join('\n    ');
+
+  const css = `
+    .q-line {
+      animation: qFade ${LOOP_SECONDS}s ease-out infinite both;
+    }
+    @keyframes qFade {
+      0%, 2% { opacity: 0; transform: translateY(6px); }
+      10%, 88% { opacity: 1; transform: translateY(0); }
+      96%, 100% { opacity: 0; transform: translateY(6px); }
+    }
+    .sig-reveal {
+      animation: sigFade ${LOOP_SECONDS}s cubic-bezier(0.25, 0.8, 0.25, 1) infinite both;
+    }
+    @keyframes sigFade {
+      0%, 8% { opacity: 0; transform: translateX(-10px); }
+      22%, 88% { opacity: 1; transform: translateX(0); }
+      96%, 100% { opacity: 0; transform: translateX(-10px); }
+    }
+    .lotus-sway {
+      transform-origin: 1068px 236px;
+      animation: sway 6s ease-in-out infinite alternate;
+    }
+    @keyframes sway {
+      0% { transform: rotate(-1.6deg); }
+      100% { transform: rotate(1.6deg); }
+    }
+    .mini-bob {
+      animation: bob 4.5s ease-in-out infinite alternate;
+    }
+    @keyframes bob {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-3.5px); }
+    }
+    .firefly {
+      animation: glow 3.6s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      0% { opacity: 0.22; transform: translateY(0px); }
+      100% { opacity: 0.95; transform: translateY(-6px); }
+    }
+    .dew {
+      animation: dewPulse 4s ease-in-out infinite alternate;
+    }
+    @keyframes dewPulse {
+      0% { opacity: 0.65; }
+      100% { opacity: 1; }
+    }
+  `;
+
+  const body = `
+  <defs>
+    <radialGradient id="lotus-halo-${mode}" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="${glowCenter}" stop-opacity="${isDark ? '0.16' : '0.20'}"/>
+      <stop offset="55%" stop-color="${padMid}" stop-opacity="${isDark ? '0.08' : '0.06'}"/>
+      <stop offset="100%" stop-color="${theme.card}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="petal-front-${mode}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6B8C9"/>
+      <stop offset="55%" stop-color="#D97C98"/>
+      <stop offset="100%" stop-color="#9A4260"/>
+    </linearGradient>
+    <linearGradient id="petal-mid-${mode}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EBA3B9"/>
+      <stop offset="65%" stop-color="#B95D7A"/>
+      <stop offset="100%" stop-color="#742C45"/>
+    </linearGradient>
+    <linearGradient id="petal-back-${mode}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D188A0"/>
+      <stop offset="100%" stop-color="#5E2339"/>
+    </linearGradient>
+    <linearGradient id="blue-petal-${mode}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="${blueTop}"/>
+      <stop offset="100%" stop-color="${blueBot}"/>
+    </linearGradient>
+    <linearGradient id="white-petal-${mode}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="${whiteTop}"/>
+      <stop offset="100%" stop-color="${whiteBot}"/>
+    </linearGradient>
+    <radialGradient id="pad-grad-${mode}" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="${padLight}"/>
+      <stop offset="55%" stop-color="${padMid}"/>
+      <stop offset="100%" stop-color="${padDark}"/>
+    </radialGradient>
+    <linearGradient id="subtle-grid-fade-${mode}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${theme.accent}" stop-opacity="0.06"/>
+      <stop offset="40%" stop-color="${theme.accent}" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle atmospheric wash -->
+  <ellipse cx="1058" cy="152" rx="220" ry="140" fill="url(#lotus-halo-${mode})"/>
+  <rect x="2" y="2" width="380" height="${H - 4}" rx="12" fill="url(#subtle-grid-fade-${mode})"/>
+
+  <!-- Tiny pixel squares bridging to the contribution-graph language -->
+  <g opacity="${isDark ? '0.55' : '0.45'}">
+    <rect x="44" y="28" width="8" height="8" rx="2" fill="${theme.squares[2]}"/>
+    <rect x="56" y="28" width="8" height="8" rx="2" fill="${theme.squares[4]}"/>
+    <rect x="68" y="28" width="8" height="8" rx="2" fill="${theme.squares[1]}"/>
+  </g>
+
+  <!-- Left: Opening quote mark + poetic quote -->
+  <text x="54" y="106" font-size="60" font-weight="700" font-style="italic" fill="${quoteMarkColor}" opacity="${isDark ? '0.8' : '0.7'}">“</text>
+  ${quoteEls}
+
+  <!-- Handwritten signature: Phong Phan -->
+  ${
+    sigAsset
+      ? `<image class="sig-reveal" x="92" y="200" width="${sigW}" height="${sigH}" href="${sigAsset.uri}" preserveAspectRatio="xMinYMid meet"/>`
+      : `<text class="sig-reveal" x="96" y="238" font-size="22" font-style="italic" font-weight="700" fill="${sigColor}">${esc(author)}</text>`
+  }
+  <text x="96" y="274" font-size="11" letter-spacing="1.4" fill="${theme.muted}" opacity="0.75">MINDSET · @${esc(config.username)}</text>
+
+  <!-- Right: Botanical Lotus Scene -->
+  <g transform="translate(0, 0)">
+    <!-- Soft water shadow reflections -->
+    <ellipse cx="998" cy="264" rx="56" ry="13" fill="${leafShadow}" opacity="0.55"/>
+    <ellipse cx="1116" cy="266" rx="52" ry="12" fill="${leafShadow}" opacity="0.55"/>
+
+    <!-- Back tall stem & lotus leaf pad -->
+    <path d="M 1002 198 C 1000 152, 998 112, 996 72" stroke="${stemColor}" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+    <ellipse cx="996" cy="54" rx="44" ry="20" fill="url(#pad-grad-${mode})" stroke="${padVein}" stroke-width="0.7" opacity="0.92"/>
+    <g stroke="${padVein}" stroke-width="0.7" opacity="0.55">
+      <line x1="996" y1="54" x2="958" y2="52"/>
+      <line x1="996" y1="54" x2="966" y2="41"/>
+      <line x1="996" y1="54" x2="996" y2="35"/>
+      <line x1="996" y1="54" x2="1026" y2="41"/>
+      <line x1="996" y1="54" x2="1034" y2="52"/>
+      <line x1="996" y1="54" x2="1022" y2="68"/>
+      <line x1="996" y1="54" x2="972" y2="68"/>
+    </g>
+
+    <!-- Foreground left cleft lily pad -->
+    <path d="M 978 214 L 892 214 A 86 29 0 1 1 898 225 Z" fill="url(#pad-grad-${mode})" stroke="${padVein}" stroke-width="0.8"/>
+    <g stroke="${padVein}" stroke-width="0.7" opacity="0.5">
+      <line x1="978" y1="214" x2="916" y2="196"/>
+      <line x1="978" y1="214" x2="956" y2="187"/>
+      <line x1="978" y1="214" x2="1008" y2="187"/>
+      <line x1="978" y1="214" x2="1050" y2="198"/>
+      <line x1="978" y1="214" x2="1062" y2="218"/>
+      <line x1="978" y1="214" x2="1014" y2="240"/>
+      <line x1="978" y1="214" x2="942" y2="239"/>
+    </g>
+    <!-- Dewdrop shimmering on left pad -->
+    <circle class="dew" cx="980" cy="222" r="4" fill="#CFE8D9" opacity="0.88"/>
+    <circle cx="978.8" cy="220.6" r="1.4" fill="#FFFFFF"/>
+
+    <!-- Foreground right cleft lily pad -->
+    <path d="M 1072 232 L 1018 232 A 56 20 0 1 1 1022 240 Z" fill="url(#pad-grad-${mode})" stroke="${padVein}" stroke-width="0.7"/>
+    <g stroke="${padVein}" stroke-width="0.6" opacity="0.48">
+      <line x1="1072" y1="232" x2="1032" y2="218"/>
+      <line x1="1072" y1="232" x2="1072" y2="213"/>
+      <line x1="1072" y1="232" x2="1114" y2="220"/>
+      <line x1="1072" y1="232" x2="1122" y2="238"/>
+      <line x1="1072" y1="232" x2="1068" y2="250"/>
+    </g>
+
+    <!-- Main blooming pink lotus (gently swaying) -->
+    <g class="lotus-sway">
+      <path d="M 1068 238 C 1068 198, 1068 172, 1068 148" stroke="${stemColor}" stroke-width="4.6" stroke-linecap="round" fill="none"/>
+      <g transform="translate(1068, 134)">
+        <!-- Back petals -->
+        <path d="M 0 16 C -26 -14, -46 -32, -26 -54 C -10 -34, -4 -14, 0 16 Z" fill="url(#petal-back-${mode})"/>
+        <path d="M 0 16 C 26 -14, 46 -32, 26 -54 C 10 -34, 4 -14, 0 16 Z" fill="url(#petal-back-${mode})"/>
+        <!-- Side outer petals -->
+        <path d="M 0 18 C -40 10, -68 -8, -60 -32 C -36 -22, -16 -6, 0 18 Z" fill="url(#petal-mid-${mode})"/>
+        <path d="M 0 18 C 40 10, 68 -8, 60 -32 C 36 -22, 16 -6, 0 18 Z" fill="url(#petal-mid-${mode})"/>
+        <!-- Inner glowing center -->
+        <ellipse cx="0" cy="-6" rx="18" ry="12" fill="#B6C66A"/>
+        <g fill="#F4D35E">
+          <circle cx="-8" cy="-10" r="1.4"/><circle cx="-3" cy="-13" r="1.4"/><circle cx="3" cy="-13" r="1.4"/><circle cx="8" cy="-10" r="1.4"/>
+          <circle cx="-11" cy="-5" r="1.2"/><circle cx="-5" cy="-7" r="1.3"/><circle cx="0" cy="-9" r="1.4"/><circle cx="5" cy="-7" r="1.3"/><circle cx="11" cy="-5" r="1.2"/>
+        </g>
+        <!-- Front layered petals -->
+        <path d="M 0 20 C -26 6, -42 -14, -32 -42 C -14 -24, -6 -4, 0 20 Z" fill="url(#petal-front-${mode})"/>
+        <path d="M 0 20 C 26 6, 42 -14, 32 -42 C 14 -24, 6 -4, 0 20 Z" fill="url(#petal-front-${mode})"/>
+        <path d="M 0 22 C -18 4, -20 -26, 0 -58 C 20 -26, 18 4, 0 22 Z" fill="url(#petal-front-${mode})"/>
+      </g>
+    </g>
+
+    <!-- Small royal-blue lotus (left) -->
+    <g class="mini-bob" style="animation-delay:0.4s" transform="translate(888, 224)">
+      <path d="M 0 8 C -18 2, -28 -8, -22 -18 C -10 -12, -4 -2, 0 8 Z" fill="url(#blue-petal-${mode})"/>
+      <path d="M 0 8 C 18 2, 28 -8, 22 -18 C 10 -12, 4 -2, 0 8 Z" fill="url(#blue-petal-${mode})"/>
+      <path d="M 0 9 C -10 -2, -10 -16, 0 -28 C 10 -16, 10 -2, 0 9 Z" fill="url(#blue-petal-${mode})"/>
+      <circle cx="0" cy="0" r="3" fill="#E8F0A8"/>
+    </g>
+
+    <!-- Small pink lotus bud on right pad -->
+    <g class="mini-bob" style="animation-delay:1.1s" transform="translate(1078, 218)">
+      <path d="M 0 8 C -14 2, -20 -6, -15 -14 C -6 -9, -2 -2, 0 8 Z" fill="url(#petal-mid-${mode})"/>
+      <path d="M 0 8 C 14 2, 20 -6, 15 -14 C 6 -9, 2 -2, 0 8 Z" fill="url(#petal-mid-${mode})"/>
+      <path d="M 0 8 C -8 -2, -8 -12, 0 -22 C 8 -12, 8 -2, 0 8 Z" fill="url(#petal-front-${mode})"/>
+      <circle cx="0" cy="0" r="2.6" fill="#E6D87A"/>
+    </g>
+
+    <!-- Small pearl-white lotus (right) -->
+    <g class="mini-bob" style="animation-delay:1.8s" transform="translate(1162, 224)">
+      <path d="M 0 8 C -17 2, -26 -8, -20 -18 C -9 -12, -4 -2, 0 8 Z" fill="url(#white-petal-${mode})"/>
+      <path d="M 0 8 C 17 2, 26 -8, 20 -18 C 9 -12, 4 -2, 0 8 Z" fill="url(#white-petal-${mode})"/>
+      <path d="M 0 9 C -10 -2, -10 -15, 0 -26 C 10 -15, 10 -2, 0 9 Z" fill="url(#white-petal-${mode})"/>
+      <circle cx="0" cy="0" r="2.8" fill="#B9C97E"/>
+    </g>
+
+    <!-- Soft warm glowing fireflies -->
+    <g fill="${firefly}">
+      <circle class="firefly" style="animation-delay:0s" cx="956" cy="118" r="2.6"/>
+      <circle class="firefly" style="animation-delay:0.8s" cx="1146" cy="136" r="2.1"/>
+      <circle class="firefly" style="animation-delay:1.6s" cx="1028" cy="96" r="1.8"/>
+      <circle class="firefly" style="animation-delay:2.2s" cx="1126" cy="84" r="1.6"/>
+      <circle class="firefly" style="animation-delay:2.9s" cx="916" cy="164" r="1.7"/>
+    </g>
+  </g>
+  `;
+
+  return wrapSvg({
+    width: W,
+    height: H,
+    theme,
+    title: `${author} — Quote Banner`,
+    textForFont,
+    css,
+    body,
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -1102,6 +1369,10 @@ function buildReadme(config, prefix = './profile/cards') {
       : '';
 
   return `<p align="center">
+${pictureTag('banner', `${config.quote?.lines?.join(' ') || ''} — ${config.quote?.author || config.fullName}`, '100%', prefix)}
+</p>
+
+<p align="center">
 ${pictureTag('header', `${config.fullName} — ${config.role}`, '100%', prefix)}
 </p>
 
@@ -1158,6 +1429,7 @@ async function main() {
       await fs.writeFile(path.join(CARDS_DIR, `${name}-${mode}.svg`), svg, 'utf8');
     };
 
+    jobs.push(save('banner', renderBanner(config, theme, mode)));
     jobs.push(save('header', renderHeader(config, theme, mode, portrait)));
     jobs.push(save('about', renderAbout(config, data, theme)));
     jobs.push(save('stack', renderStack(config, theme)));

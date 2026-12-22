@@ -206,6 +206,7 @@ function buildMarkup(config, mode) {
     projectHtml = `<div class="row-full">${img('projects-heading', 'Projects heading')}</div>${rows.join('')}`;
   }
   return `
+    <div class="row-full">${img('banner', `${config.fullName} quote banner`)}</div>
     <div class="row-full">${img('header', `${config.fullName} header card`)}</div>
     <div class="row-full">${img('about', `About ${config.fullName} git log`)}</div>
     <div class="row-full">${img('stack', `Tech stack of ${config.fullName}`)}</div>

@@ -140,6 +140,43 @@ export const PIXEL_FONT_5X7 = {
  * If avatar.path points to an existing image file, reads & crops it with sharp.
  * Otherwise draws the clean pixel-grid PP monogram tile matching Phong Phan's brand.
  */
+export async function loadSignatureDataUri(relPath, projectRoot, hexColor = '#FFFFFF') {
+  if (!relPath) return null;
+  const absPath = path.resolve(projectRoot, relPath);
+  try {
+    await fs.access(absPath);
+    const cleanHex = hexColor.replace('#', '');
+    const r = parseInt(cleanHex.slice(0, 2), 16) || 255;
+    const g = parseInt(cleanHex.slice(2, 4), 16) || 255;
+    const b = parseInt(cleanHex.slice(4, 6), 16) || 255;
+    const { data, info } = await sharp(absPath)
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+
+    const tinted = Buffer.alloc(data.length);
+    for (let i = 0; i < data.length; i += 4) {
+      tinted[i] = r;
+      tinted[i + 1] = g;
+      tinted[i + 2] = b;
+      tinted[i + 3] = data[i + 3];
+    }
+    const pngBuf = await sharp(tinted, {
+      raw: { width: info.width, height: info.height, channels: 4 },
+    })
+      .png({ compressionLevel: 9 })
+      .toBuffer();
+
+    return {
+      uri: `data:image/png;base64,${pngBuf.toString('base64')}`,
+      width: info.width,
+      height: info.height,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export async function buildPortraitMatrix(config, projectRoot) {
   const SIZE = 40;
   const relPath = config.avatar?.path?.trim();
