@@ -1,0 +1,105 @@
+{
+  "username": "phongphanq089",
+  "shortName": "PHONG",
+  "fullName": "Phong Phan",
+  "role": "Frontend Engineer — React, TypeScript & motion-driven UI",
+  "location": "Vietnam (UTC+7)",
+  "status": "Open to select collaborations",
+  "avatar": {
+    "path": "avatar.jpg",
+    "mode": "photo",
+    "monogram": "PP",
+    "crop": { "cx": 0.50, "cy": 0.455, "size": 0.34 },
+    "vignette": true,
+    "comment": "Set path to a local photo (e.g. 'avatar.jpg'). Optional crop uses normalized center (cx, cy in 0..1) and square size (fraction of shortest image side)."
+  },
+  "palette": {
+    "name": "royal-blue",
+    "light": {
+      "card": "#F4F7FC",
+      "border": "#D3DFF2",
+      "text": "#0B132B",
+      "muted": "#546582",
+      "accent": "#0040FF",
+      "squares": ["#E5ECF8", "#B9CEF8", "#6E99F5", "#1D5CFF", "#002BB8"],
+      "portrait": ["#E5ECF8", "#C8D8FA", "#99B7F7", "#618DF5", "#2B62F2", "#0A40E6", "#002294"]
+    },
+    "dark": {
+      "card": "#0B101B",
+      "border": "#1E2B44",
+      "text": "#F4F7FC",
+      "muted": "#8FA2C2",
+      "accent": "#4D82FF",
+      "squares": ["#141D2F", "#112D6B", "#1748B8", "#1D5CFF", "#6B9BFF"],
+      "portrait": ["#141D2F", "#0E2457", "#143A8F", "#1A50D4", "#3B74FF", "#6E9EFF", "#AFC9FF"]
+    }
+  },
+  "about": [
+    {
+      "message": "feat: building byphongphan.com v0.2 & Local-First Canvas",
+      "date": "today"
+    },
+    {
+      "message": "chore: refining Product UI Skill & Playwright audit toolkit",
+      "date": "this week"
+    },
+    {
+      "message": "release: shadcn-compatible Base UI component registry",
+      "date": "last month"
+    },
+    {
+      "message": "init: crafting tactile React & TypeScript interfaces",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "Zustand", "icon": "zustand" },
+    { "name": "TanStack", "icon": "tanstack" },
+    { "name": "Refine", "icon": "refine" },
+    { "name": "11ty", "icon": "eleventy" },
+    { "name": "React Navigation", "icon": "reactnavigation" },
+    { "name": "TailwindCSS", "icon": "tailwindcss" },
+    { "name": "Motion", "icon": "motion" },
+    { "name": "shadcn/ui", "icon": "shadcnui" },
+    { "name": "Material UI", "icon": "mui" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "NestJS", "icon": "nestjs" },
+    { "name": "Fastify", "icon": "fastify" },
+    { "name": "Sanity", "icon": "sanity" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "MongoDB", "icon": "mongodb" },
+    { "name": "Vite", "icon": "vite" },
+    { "name": "GitHub", "icon": "github" }
+  ],
+  "projects": [],
+  "links": [
+    {
+      "label": "Website",
+      "handle": "byphongphan.com",
+      "url": "https://byphongphan.com",
+      "icon": "globe"
+    },
+    {
+      "label": "GitHub",
+      "handle": "@phongphanq089",
+      "url": "https://github.com/phongphanq089",
+      "icon": "github"
+    },
+    {
+      "label": "X / Twitter",
+      "handle": "@phongphanq089",
+      "url": "https://x.com/phongphanq089",
+      "icon": "x"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "phongphan",
+      "url": "https://www.linkedin.com/in/phongphanq089",
+      "icon": "linkedin"
+    }
+  ]
+}
