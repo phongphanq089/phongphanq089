@@ -45,34 +45,34 @@
     <g class="commit-row" style="animation-delay:0.25s">
       <rect x="52" y="92" width="16" height="16" rx="4" fill="#0040FF" stroke="#F4F7FC" stroke-width="2"/>
       <rect x="56" y="96" width="8" height="8" rx="2" fill="#F4F7FC"/>
-      <text x="92" y="104" font-size="15" font-weight="700" fill="#0040FF">874cf38</text>
+      <text x="92" y="104" font-size="15" font-weight="700" fill="#0040FF">b31c5ab</text>
       <text x="172" y="104" font-size="14" font-weight="700" fill="#002BB8">(HEAD -&gt; main)</text>
-      <text x="314" y="104" font-size="15" font-weight="400" fill="#0B132B">fix(header): navigate home on logo click and smooth-s…</text>
+      <text x="314" y="104" font-size="15" font-weight="400" fill="#0B132B">fix(ui): improve macOS shortcuts, mobile interactions…</text>
       <text x="1236" y="104" text-anchor="end" font-size="13" font-weight="400" fill="#546582">byphongphan.com · today</text>
     </g>
     <g class="commit-row" style="animation-delay:0.53s">
       <rect x="52" y="144" width="16" height="16" rx="4" fill="#1D5CFF" stroke="#F4F7FC" stroke-width="2"/>
       
-      <text x="92" y="156" font-size="15" font-weight="700" fill="#0040FF">27ec76b</text>
+      <text x="92" y="156" font-size="15" font-weight="700" fill="#0040FF">874cf38</text>
       
-      <text x="172" y="156" font-size="15" font-weight="400" fill="#0B132B">refactor(ui-studio): consolidate compact component demos and remove…</text>
-      <text x="1236" y="156" text-anchor="end" font-size="13" font-weight="400" fill="#546582">byphongphan.com · today</text>
+      <text x="172" y="156" font-size="15" font-weight="400" fill="#0B132B">fix(header): navigate home on logo click and smooth-scroll to top o…</text>
+      <text x="1236" y="156" text-anchor="end" font-size="13" font-weight="400" fill="#546582">byphongphan.com · 1d ago</text>
     </g>
     <g class="commit-row" style="animation-delay:0.81s">
       <rect x="52" y="196" width="16" height="16" rx="4" fill="#1D5CFF" stroke="#F4F7FC" stroke-width="2"/>
       
-      <text x="92" y="208" font-size="15" font-weight="700" fill="#0040FF">45c0a16</text>
+      <text x="92" y="208" font-size="15" font-weight="700" fill="#0040FF">27ec76b</text>
       
-      <text x="172" y="208" font-size="15" font-weight="400" fill="#0B132B">feat(ruler-wheel): add compound RulerWheel component, variant demos…</text>
-      <text x="1236" y="208" text-anchor="end" font-size="13" font-weight="400" fill="#546582">byphongphan.com · today</text>
+      <text x="172" y="208" font-size="15" font-weight="400" fill="#0B132B">refactor(ui-studio): consolidate compact component demos and remove…</text>
+      <text x="1236" y="208" text-anchor="end" font-size="13" font-weight="400" fill="#546582">byphongphan.com · 1d ago</text>
     </g>
     <g class="commit-row" style="animation-delay:1.09s">
       <rect x="52" y="248" width="16" height="16" rx="4" fill="#1D5CFF" stroke="#F4F7FC" stroke-width="2"/>
       
-      <text x="92" y="260" font-size="15" font-weight="700" fill="#0040FF">2328f09</text>
+      <text x="92" y="260" font-size="15" font-weight="700" fill="#0040FF">45c0a16</text>
       
-      <text x="172" y="260" font-size="15" font-weight="400" fill="#0B132B">feat(button): decouple shape via radius token, add soft variants an…</text>
-      <text x="1236" y="260" text-anchor="end" font-size="13" font-weight="400" fill="#546582">byphongphan.com · today</text>
+      <text x="172" y="260" font-size="15" font-weight="400" fill="#0B132B">feat(ruler-wheel): add compound RulerWheel component, variant demos…</text>
+      <text x="1236" y="260" text-anchor="end" font-size="13" font-weight="400" fill="#546582">byphongphan.com · 1d ago</text>
     </g>
   
 </svg>
