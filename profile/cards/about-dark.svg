@@ -48,7 +48,7 @@
       <text x="92" y="104" font-size="15" font-weight="700" fill="#4D82FF">61e33c2</text>
       <text x="172" y="104" font-size="14" font-weight="700" fill="#6B9BFF">(HEAD -&gt; main)</text>
       <text x="314" y="104" font-size="15" font-weight="400" fill="#F4F7FC">style(admin): align editor controls, replace native d…</text>
-      <text x="1236" y="104" text-anchor="end" font-size="13" font-weight="400" fill="#8FA2C2">byphongphan.com · today</text>
+      <text x="1236" y="104" text-anchor="end" font-size="13" font-weight="400" fill="#8FA2C2">byphongphan.com · 1d ago</text>
     </g>
     <g class="commit-row" style="animation-delay:0.53s">
       <rect x="52" y="144" width="16" height="16" rx="4" fill="#1D5CFF" stroke="#0B101B" stroke-width="2"/>
@@ -56,7 +56,7 @@
       <text x="92" y="156" font-size="15" font-weight="700" fill="#4D82FF">f7e9763</text>
       
       <text x="172" y="156" font-size="15" font-weight="400" fill="#F4F7FC">feat(admin): upgrade dashboard overview with dot-matrix analytics a…</text>
-      <text x="1236" y="156" text-anchor="end" font-size="13" font-weight="400" fill="#8FA2C2">byphongphan.com · today</text>
+      <text x="1236" y="156" text-anchor="end" font-size="13" font-weight="400" fill="#8FA2C2">byphongphan.com · 1d ago</text>
     </g>
     <g class="commit-row" style="animation-delay:0.81s">
       <rect x="52" y="196" width="16" height="16" rx="4" fill="#1D5CFF" stroke="#0B101B" stroke-width="2"/>
@@ -64,7 +64,7 @@
       <text x="92" y="208" font-size="15" font-weight="700" fill="#4D82FF">04a4f6a</text>
       
       <text x="172" y="208" font-size="15" font-weight="400" fill="#F4F7FC">feat(registry): add mockup craft components and studio viewport swi…</text>
-      <text x="1236" y="208" text-anchor="end" font-size="13" font-weight="400" fill="#8FA2C2">byphongphan.com · today</text>
+      <text x="1236" y="208" text-anchor="end" font-size="13" font-weight="400" fill="#8FA2C2">byphongphan.com · 1d ago</text>
     </g>
     <g class="commit-row" style="animation-delay:1.09s">
       <rect x="52" y="248" width="16" height="16" rx="4" fill="#1D5CFF" stroke="#0B101B" stroke-width="2"/>
@@ -72,7 +72,7 @@
       <text x="92" y="260" font-size="15" font-weight="700" fill="#4D82FF">ebc79e5</text>
       
       <text x="172" y="260" font-size="15" font-weight="400" fill="#F4F7FC">fix(glass): polish GlassTabs underline variant, glass demos, and li…</text>
-      <text x="1236" y="260" text-anchor="end" font-size="13" font-weight="400" fill="#8FA2C2">byphongphan.com · today</text>
+      <text x="1236" y="260" text-anchor="end" font-size="13" font-weight="400" fill="#8FA2C2">byphongphan.com · 1d ago</text>
     </g>
   
 </svg>
